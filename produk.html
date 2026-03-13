@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
+    <meta name="description" content="Layanan dan Produk Label Baju Jogja">
+    <title>Produk Kami - Label Baju Jogja</title>
+    
+    <link href="../css/plugins.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* ====================================================
+           1. PENGATURAN DASAR
+           ==================================================== */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #FFFFFF;
+            color: #333333;
+            overflow-x: hidden;
+            padding-top: 80px;
+        }
+
+        .wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* ====================================================
+           2. HEADER NAVBAR & LOGO KIRI
+           ==================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(106, 176, 227, 0.15);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .header-logo img {
+            height: 45px;
+            width: auto;
+            display: block;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            margin: 0; padding: 0;
+        }
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #6AB0E3; 
+        }
+
+        /* ====================================================
+           3. HALAMAN PRODUK KHUSUS
+           ==================================================== */
+        .page-header {
+            text-align: center;
+            padding: 60px 0 40px 0;
+        }
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: #6AB0E3;
+            margin-bottom: 10px;
+        }
+        .page-header p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .produk-section {
+            background-color: #F8FBFE; 
+            padding: 60px 0 100px 0;
+        }
+        .produk-grid { 
+            display: grid; 
+            grid-template-columns: repeat(4, 1fr); /* 4 kolom */
+            gap: 30px; 
+            width: 100%; 
+        }
+        .produk-card { 
+            text-align: center; 
+            background: #FFF; 
+            padding: 20px; 
+            border-radius: 15px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03); 
+            transition: 0.3s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+        .produk-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 8px 20px rgba(106, 176, 227, 0.15); 
+        }
+        
+        .checkerboard {
+            width: 100%; 
+            height: 220px; 
+            border-radius: 10px; 
+            margin-bottom: 1.5rem; 
+            background-color: #fff;
+            background-image: 
+                linear-gradient(45deg, #E8F2FA 25%, transparent 25%, transparent 75%, #E8F2FA 75%, #E8F2FA),
+                linear-gradient(45deg, #E8F2FA 25%, transparent 25%, transparent 75%, #E8F2FA 75%, #E8F2FA);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            border: 2px solid #6AB0E3;
+        }
+
+        .produk-card h3 { 
+            font-size: 1.2rem; 
+            font-weight: bold; 
+            color: #333; 
+            margin-bottom: 10px;
+        }
+        .produk-card p {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 0;
+            flex-grow: 1; /* Agar tinggi teks rata */
+        }
+
+        .cta-container {
+            text-align: center;
+            margin-top: 60px;
+        }
+        .btn-wa {
+            display: inline-block;
+            background: #6AB0E3; 
+            color: #FFF;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(106, 176, 227, 0.3);
+        }
+        .btn-wa:hover { background: #559bc9; transform: translateY(-2px); color: #fff;}
+
+        /* ====================================================
+           4. FOOTER SIMPLE
+           ==================================================== */
+        footer {
+            background-color: #6AB0E3;
+            color: #FFF;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+            font-weight: bold;
+            width: 100%;
+        }
+
+        /* ====================================================
+           5. RESPONSIVE KECIL (MOBILE)
+           ==================================================== */
+        @media (max-width: 1024px) {
+            .produk-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .produk-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .produk-grid { grid-template-columns: 1fr; } 
+            .nav-container { flex-direction: column; gap: 15px; justify-content: center;}
+            .nav-links { gap: 15px; flex-wrap: wrap; justify-content: center;}
+            body { padding-top: 120px; } 
+            .page-header { padding: 20px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="header-logo">
+                <a href="home.html">
+                    <img src="logolabelbajujogja.png" alt="Logo Label Baju Jogja">
+                </a>
+            </div>
+            
+           <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="produk.html" class="active">Produk</a></li>
+                <li><a href="testimoni.html">Testimoni</a></li>
+                <li><a href="profil.html">Profil</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+                <li><a href="https://labelbajujogja.com/label/logo-smk-muhammadiyah-9-wagir">Logo</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="wrapper">
+            <h1>Katalog Produk Lengkap</h1>
+            <p>Pilihan material dan aksesoris branding terbaik untuk memaksimalkan nilai jual produk Anda.</p>
+        </div>
+    </section>
+
+    <section class="produk-section">
+        <div class="wrapper">
+            
+            <div class="produk-grid">
+                <div class="produk-card">
+                    <div class="checkerboard"></div>
+                    <h3>Woven Damask</h3>
+                    <p>Label rajut premium, awet, dan memberikan kesan eksklusif pada pakaian distro/butik.</p>
+                </div>
+                
+                <div class="produk-card">
+                    <div class="checkerboard"></div>
+                    <h3>Woven High Density</h3>
+                    <p>Label woven dengan kerapatan benang tingkat tinggi. Detail desain kecil terlihat jauh lebih tajam.</p>
+                </div>
+
+                <div class="produk-card">
+                    <div class="checkerboard"></div>
+                    <h3>Satin Printing</h3>
+                    <p>Bahan halus, licin, dan mengkilap. Sangat cocok untuk pakaian anak, bayi, dan pakaian dalam.</p>
+                </div>
+                
+                <div class="produk-card">
+                    <div class="checkerboard"></div>
+                    <h3>Taffeta (Nylon)</h3>
+                    <p>Bahan kaku menyerupai kertas tipis, tahan cuci. Ideal untuk label panduan pencucian (care label).</p>
+                </div>
+
+                <div class="produk-card">
+                    <div class="checkerboard"></div>
+                    <h3>Hangtag Kertas Tebal</h3>
+                    <p>Label gantung tebal (hingga 720 gram) untuk menampilkan harga, barcode, dan detail merk.</p>
+                </div>
+
+                <div class="produk-card">
+                    <div class="checkerboard"></div>
+                    <h3>Label Sablon Katun</h3>
+                    <p>Menggunakan bahan pita katun organik, memberi kesan natural, vintage, dan eco-friendly.</p>
+                </div>
+
+                <div class="produk-card">
+                    <div class="checkerboard"></div>
+                    <h3>Label Kulit (Leather)</h3>
+                    <p>Terbuat dari kulit sintetis (oscar) atau asli. Sangat cocok diaplikasikan pada produk jeans dan tas.</p>
+                </div>
+
+                <div class="produk-card">
+                    <div class="checkerboard"></div>
+                    <h3>Label Ukuran (Size Label)</h3>
+                    <p>Label kecil untuk penunjuk ukuran pakaian (S, M, L, XL). Tersedia bentuk woven maupun satin.</p>
+                </div>
+
+                <div class="produk-card">
+                    <div class="checkerboard"></div>
+                    <h3>Pita Petersham</h3>
+                    <p>Bahan berserat garis-garis unik. Biasa digunakan untuk hiasan leher belakang kaos (neck tape).</p>
+                </div>
+
+                <div class="produk-card">
+                    <div class="checkerboard"></div>
+                    <h3>Stiker Label Kemasan</h3>
+                    <p>Stiker vinyl atau chromo anti air untuk ditempel pada box pengiriman atau kemasan plastik.</p>
+                </div>
+
+                <div class="produk-card">
+                    <div class="checkerboard"></div>
+                    <h3>Plastik Packaging</h3>
+                    <p>Plastik sablon custom (ziplock/polymailer) untuk membungkus produk agar lebih aman dan branded.</p>
+                </div>
+
+                <div class="produk-card">
+                    <div class="checkerboard"></div>
+                    <h3>Woven Selip Tepi</h3>
+                    <p>Label lipat khusus yang biasa disematkan di tepi lengan kaos, saku kemeja, atau tepian hijab.</p>
+                </div>
+                
+            </div>
+
+            <div class="cta-container">
+                <a href="https://wa.me/6287838864997?text=Halo%20Label%20Baju%20Jogja,%20saya%20tertarik%20dengan%20salah%20satu%20produk%20di%20katalog%20Anda." target="_blank" class="btn-wa">
+                    <i class="fab fa-whatsapp"></i> Tanya Detail Produk
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        Copyright 2026 label baju jogja
+    </footer>
+
+    <script src="../js/jquery.js"></script>
+    <script src="../js/plugins.js"></script>
+    <script src="https://labelbajujogja.com/js/custom.js"></script>
+    <script src="../js/functions.js"></script>
+
+</body>
+</html>

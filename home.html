@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
+    <meta name="description" content="Label Baju Jogja">
+    <title>Label Baju Jogja</title>
+    
+    <link href="../css/plugins.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* ====================================================
+           1. PENGATURAN DASAR (LAYOUT MENGALIR / NORMAL SCROLL)
+           ==================================================== */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #FFFFFF;
+            color: #333333;
+            overflow-x: hidden;
+            padding-top: 80px; /* Jarak agar konten tidak tertutup header fixed */
+        }
+
+        /* Container Lebar Tengah */
+        .wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* Jarak Konsisten Tiap Section */
+        .content-section {
+            padding: 80px 0;
+            width: 100%;
+        }
+
+        /* ====================================================
+           2. HEADER NAVBAR & LOGO KIRI
+           ==================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(106, 176, 227, 0.15);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-logo img {
+            height: 45px;
+            width: auto;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            margin: 0; padding: 0;
+        }
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #6AB0E3;
+        }
+
+        /* ====================================================
+           3. DESAIN CHECKERBOARD (TRANSPARAN PLACEHOLDER)
+           ==================================================== */
+        .checkerboard {
+            background-color: #fff;
+            background-image: 
+                linear-gradient(45deg, #E8F2FA 25%, transparent 25%, transparent 75%, #E8F2FA 75%, #E8F2FA),
+                linear-gradient(45deg, #E8F2FA 25%, transparent 25%, transparent 75%, #E8F2FA 75%, #E8F2FA);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            border-radius: 20px;
+            border: 2px solid #6AB0E3;
+        }
+
+        /* ====================================================
+           4. STYLING PER SECTION
+           ==================================================== */
+        
+        /* SECTION 1: HERO / HOME (Bagian Paling Atas) */
+        #home { 
+            background-color: #FFFFFF; 
+            padding: 100px 0; /* Agak lebih besar di bagian atas */
+        }
+        .hero-layout { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 40px;}
+        .hero-text { flex: 1; }
+        .hero-text h1 { font-size: 3.5rem; font-weight: 900; margin-bottom: 1.5rem; color: #333; line-height: 1.2;}
+        .hero-text p { font-size: 1.2rem; line-height: 1.6; margin-bottom: 3rem; color: #666;}
+        .btn-wa {
+            display: inline-block;
+            background: #6AB0E3;
+            color: #FFF;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(106, 176, 227, 0.3);
+        }
+        .btn-wa:hover { background: #559bc9; transform: translateY(-2px); color: #FFF;}
+        .hero-img { flex: 1; display: flex; justify-content: flex-end; }
+        .hero-img .checkerboard { width: 100%; max-width: 450px; height: 400px; }
+
+        /* Judul Umum untuk setiap section */
+        .section-title { font-size: 2.2rem; font-weight: 900; text-align: center; margin-bottom: 3rem; color: #6AB0E3; }
+
+        /* SECTION 2: PRODUK KAMI */
+        #produk { background-color: #F8FBFE; } 
+        .produk-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; width: 100%; }
+        .produk-card { text-align: center; background: #FFF; padding: 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: 0.3s; cursor: pointer;}
+        .produk-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(106, 176, 227, 0.15); }
+        .produk-card .checkerboard { width: 100%; height: 200px; border-radius: 10px; margin-bottom: 1rem; border: none; }
+        .produk-card h3 { font-size: 1.2rem; font-weight: bold; color: #333; margin-bottom: 10px; }
+        .produk-card p { font-size: 0.9rem; color: #777; margin-bottom: 0; }
+
+        /* SECTION 3: ALUR PEMESANAN */
+        #alur { background-color: #FFFFFF; }
+        .alur-container { display: flex; align-items: center; justify-content: center; gap: 30px; flex-wrap: wrap;}
+        .alur-step { display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .alur-box { 
+            width: 140px; height: 140px; background: #FFF; border-radius: 50%; /* Diubah jadi bulat agar dinamis */
+            display: flex; align-items: center; justify-content: center; font-size: 3.5rem;
+            border: 3px solid #6AB0E3; color: #6AB0E3;
+            box-shadow: 0 4px 15px rgba(106, 176, 227, 0.1);
+            margin-bottom: 15px;
+        }
+        .alur-step h4 { font-size: 1.1rem; color: #333; font-weight: bold; margin: 0; }
+        .arrow { font-size: 3rem; color: #E8F2FA; font-weight: bold; } /* Panah dibuat lebih soft */
+
+        /* SECTION 4: TESTIMONI */
+        #testimoni { background-color: #F8FBFE; }
+        .testi-container { display: flex; align-items: center; justify-content: center; gap: 30px; }
+        .testi-card { width: 300px; height: 400px; border-radius: 15px; background-color: #FFF; border: 1px solid #e0e0e0; box-shadow: 0 5px 20px rgba(0,0,0,0.04);}
+        .nav-btn {
+            width: 50px; height: 50px; border-radius: 50%; border: 2px solid #6AB0E3;
+            background: #FFF; color: #6AB0E3; font-size: 1.5rem; font-weight: bold;
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(106, 176, 227, 0.1);
+        }
+        .nav-btn:hover { background: #6AB0E3; color: #FFF; }
+
+        /* SECTION 5: KONTAK */
+        #kontak { background-color: #FFFFFF; } 
+        .kontak-layout { display: flex; align-items: flex-start; justify-content: space-between; width: 100%; gap: 40px;}
+        .kontak-left { flex: 1; }
+        .pill { width: 250px; height: 45px; background: #6AB0E3; border-radius: 25px; margin-bottom: 2.5rem; }
+        .kontak-left h3 { font-size: 1.3rem; font-weight: bold; margin-bottom: 0.5rem; color: #333;}
+        
+        /* Ikon Sosmed di Kontak */
+        .socials { display: flex; gap: 20px; margin-top: 2rem; }
+        .socials a { text-decoration: none; display: inline-block; }
+        .socials i { font-size: 2.5rem; color: #6AB0E3; cursor: pointer; transition: 0.3s;}
+        .socials i:hover { color: #559bc9; transform: scale(1.1);}
+        
+        .kontak-right { flex: 1; display: flex; justify-content: flex-end; }
+        .barcode { width: 100%; max-width: 350px; height: 350px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; color: #6AB0E3; background: #FFF; box-shadow: 0 4px 20px rgba(106, 176, 227, 0.15);}
+
+        /* FOOTER */
+        footer {
+            background-color: #6AB0E3;
+            color: #FFF;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 0.95rem;
+            font-weight: bold;
+            width: 100%;
+        }
+
+        /* RESPONSIVE KECIL (MOBILE) */
+        @media (max-width: 900px) {
+            .produk-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-layout, .kontak-layout { flex-direction: column; text-align: center; align-items: center;}
+            .hero-img, .kontak-right { justify-content: center; width: 100%;}
+            .pill { margin: 0 auto 2rem auto; }
+            .socials { justify-content: center; }
+        }
+        @media (max-width: 600px) {
+            .nav-container { flex-direction: column; gap: 15px; justify-content: center;}
+            .nav-links { gap: 15px; flex-wrap: wrap; justify-content: center;}
+            body { padding-top: 130px; } /* Jarak ekstra karena menu bertumpuk di HP */
+            .produk-grid { grid-template-columns: 1fr; }
+            .alur-container { flex-direction: column; gap: 10px; }
+            .arrow { transform: rotate(90deg); margin: 10px 0;} /* Panah putar ke bawah di HP */
+            .testi-container { flex-direction: column; }
+            .nav-btn { display: none; } /* Sembunyikan tombol slider di HP, biarkan scroll/tumpuk */
+        }
+    </style>
+</head>
+<body>
+
+   <header>
+        <div class="nav-container">
+            <div class="header-logo">
+                <a href="home.html">
+                    <img src="logolabelbajujogja.png" alt="Logo Label Baju Jogja">
+                </a>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="produk.html">Produk</a></li> 
+                <li><a href="testimoni.html">Testimoni</a></li>
+                <li><a href="profil.html">Profil</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+                <li><a href="https://labelbajujogja.com/label/logo-smk-muhammadiyah-9-wagir">Logo</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="home" class="content-section">
+        <div class="wrapper hero-layout">
+            <div class="hero-text">
+                <h1>CETAK LABEL BAJU JOGJA</h1>
+                <p>Solusi branding pakaian terbaik untuk menguatkan identitas merk Anda. Kualitas premium, pengerjaan cepat, dan pelayanan ramah.</p>
+                <a href="https://wa.me/6287838864997?text=Halo%20Label%20Baju%20Jogja,%20saya%20ingin%20bertanya%20tentang%20pembuatan%20label." target="_blank" class="btn-wa">
+                    <i class="fa-brands fa-whatsapp m-r-5"></i> Konsultasi via Whatsapp
+                </a>
+            </div>
+            <div class="hero-img">
+                <div class="checkerboard"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="produk" class="content-section">
+        <div class="wrapper">
+            <h2 class="section-title">Beberapa Produk Kami</h2>
+            <div class="produk-grid">
+                <div class="produk-card" onclick="window.location.href='produk.html';">
+                    <div class="checkerboard"></div>
+                    <h3>Woven Damask</h3>
+                    <p>Label rajut premium, awet, dan mewah.</p>
+                </div>
+                <div class="produk-card" onclick="window.location.href='produk.html';">
+                    <div class="checkerboard"></div>
+                    <h3>Satin Printing</h3>
+                    <p>Halus dan lembut, cocok untuk baju anak.</p>
+                </div>
+                <div class="produk-card" onclick="window.location.href='produk.html';">
+                    <div class="checkerboard"></div>
+                    <h3>Hangtag</h3>
+                    <p>Label gantung tebal untuk display produk.</p>
+                </div>
+                <div class="produk-card" onclick="window.location.href='produk.html';">
+                    <div class="checkerboard"></div>
+                    <h3>Taffeta Nylon</h3>
+                    <p>Bahan kaku ideal untuk care label (cara cuci).</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="produk.html" style="color: #6AB0E3; font-weight: bold; text-decoration: none; font-size: 1.1rem;">Lihat Semua Produk ➡</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="alur" class="content-section">
+        <div class="wrapper">
+            <h2 class="section-title">Cara Mudah Memesan</h2>
+            <div class="alur-container">
+                <div class="alur-step">
+                    <div class="alur-box"><i class="fa-regular fa-comment-dots"></i></div>
+                    <h4>1. Konsultasi</h4>
+                </div>
+                <div class="arrow">➡</div>
+                
+                <div class="alur-step">
+                    <div class="alur-box"><i class="fa-solid fa-pen-ruler"></i></div>
+                    <h4>2. Desain & DP</h4>
+                </div>
+                <div class="arrow">➡</div>
+                
+                <div class="alur-step">
+                    <div class="alur-box"><i class="fa-solid fa-box-open"></i></div>
+                    <h4>3. Produksi</h4>
+                </div>
+                <div class="arrow">➡</div>
+
+                <div class="alur-step">
+                    <div class="alur-box"><i class="fa-regular fa-paper-plane"></i></div>
+                    <h4>4. Pengiriman</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimoni" class="content-section">
+        <div class="wrapper">
+            <h2 class="section-title">Apa Kata Mereka?</h2>
+            <div class="testi-container">
+                <button class="nav-btn">←</button>
+                <div class="checkerboard testi-card"></div>
+                <div class="checkerboard testi-card"></div>
+                <button class="nav-btn">→</button>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="testimoni.html" style="color: #6AB0E3; font-weight: bold; text-decoration: none; font-size: 1.1rem;">Lihat Testimoni Lainnya ➡</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak" class="content-section">
+        <div class="wrapper">
+            <h2 class="section-title">Hubungi Kami</h2>
+            <div class="kontak-layout">
+                <div class="kontak-left">
+                    <div class="pill"></div>
+                    <h3><i class="fa-solid fa-phone m-r-10"></i> 0878-3886-4997</h3>
+                    <h3><i class="fa-solid fa-location-dot m-r-10"></i> Jl. Perkutut, Sleman, Yogyakarta</h3>
+                    <div class="socials">
+                        <a href="#" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" target="_blank"><i class="fa-brands fa-square-facebook"></i></a>
+                        <a href="https://wa.me/6287838864997?text=Halo%20Label%20Baju%20Jogja,%20saya%20ingin%20bertanya%20tentang%20pembuatan%20label." target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="kontak-right">
+                    <div class="checkerboard barcode">
+                        <div style="text-align: center;">
+                            <i class="fa-solid fa-qrcode" style="font-size: 5rem; margin-bottom: 10px;"></i><br>
+                            Scan Barcode
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="wrapper">
+            Copyright &copy; 2026 Label Baju Jogja. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="../js/jquery.js"></script>
+    <script src="../js/plugins.js"></script>
+    <script src="https://labelbajujogja.com/js/custom.js"></script>
+    <script src="../js/functions.js"></script>
+
+</body>
+</html>

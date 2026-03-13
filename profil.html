@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
+    <meta name="description" content="Profil Label Baju Jogja">
+    <title>Profil - Label Baju Jogja</title>
+    
+    <link href="../css/plugins.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* ====================================================
+           1. PENGATURAN DASAR
+           ==================================================== */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #FFFFFF;
+            color: #333333;
+            overflow-x: hidden;
+            padding-top: 80px; /* Jarak agar konten tidak tertutup header fixed */
+        }
+
+        .wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* ====================================================
+           2. HEADER NAVBAR & LOGO KIRI
+           ==================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(106, 176, 227, 0.15);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .header-logo img {
+            height: 45px;
+            width: auto;
+            display: block;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            margin: 0; padding: 0;
+        }
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #6AB0E3; 
+        }
+
+        /* ====================================================
+           3. HALAMAN PROFIL KHUSUS
+           ==================================================== */
+        .page-header {
+            text-align: center;
+            padding: 60px 0 40px 0;
+        }
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: #6AB0E3;
+            margin-bottom: 10px;
+        }
+        .page-header p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .profil-section {
+            background-color: #F8FBFE; 
+            padding: 60px 0 80px 0;
+        }
+
+        /* Layout Grid Profil (Kiri Konten, Kanan Info) */
+        .profil-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr; /* Kolom kiri lebih besar */
+            gap: 40px;
+        }
+
+        /* Kotak Konten Profil */
+        .content-card {
+            background: #FFF;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.03);
+            margin-bottom: 30px;
+        }
+        .content-card h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .content-card h2 i {
+            color: #6AB0E3;
+        }
+        .content-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* Grid Nilai-Nilai (Value) */
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .value-item {
+            background: #E8F2FA;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #6AB0E3;
+        }
+        .value-item i {
+            font-size: 2.5rem;
+            color: #6AB0E3;
+            margin-bottom: 15px;
+        }
+        .value-item h3 {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .value-item p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            text-align: center;
+            margin: 0;
+        }
+
+        /* Kotak Sidebar Info (Kanan) */
+        .info-card {
+            background: #6AB0E3;
+            padding: 40px;
+            border-radius: 20px;
+            color: #FFF;
+            box-shadow: 0 8px 25px rgba(106, 176, 227, 0.3);
+            position: sticky;
+            top: 100px; /* Biar tetap menempel saat scroll */
+        }
+        .info-card h3 {
+            color: #FFF;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding-bottom: 10px;
+        }
+        .info-item {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        .info-item i {
+            font-size: 1.5rem;
+            margin-top: 5px;
+        }
+        .info-item p {
+            font-size: 1rem;
+            margin: 0;
+            line-height: 1.5;
+        }
+        
+        .btn-white {
+            display: inline-block;
+            background: #FFF; 
+            color: #6AB0E3;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: 0.3s;
+            width: 100%;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .btn-white:hover { background: #f0f0f0; transform: translateY(-2px);}
+
+        /* ====================================================
+           4. FOOTER SIMPLE
+           ==================================================== */
+        footer {
+            background-color: #6AB0E3;
+            color: #FFF;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+            font-weight: bold;
+            width: 100%;
+        }
+
+        /* ====================================================
+           5. RESPONSIVE KECIL (MOBILE)
+           ==================================================== */
+        @media (max-width: 900px) {
+            .profil-layout { grid-template-columns: 1fr; } /* Layout jadi 1 kolom bertumpuk */
+            .value-grid { grid-template-columns: 1fr; }
+            .info-card { position: relative; top: 0; }
+        }
+        @media (max-width: 600px) {
+            .nav-container { flex-direction: column; gap: 15px; justify-content: center;}
+            .nav-links { gap: 15px; flex-wrap: wrap; justify-content: center;}
+            body { padding-top: 120px; } 
+            .page-header { padding: 20px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="header-logo">
+                <a href="home.html">
+                    <img src="logolabelbajujogja.png" alt="Logo Label Baju Jogja">
+                </a>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="produk.html">Produk</a></li>
+                <li><a href="testimoni.html">Testimoni</a></li>
+                <li><a href="profil.html"class="active">Profil</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+                <li><a href="https://labelbajujogja.com/label/logo-smk-muhammadiyah-9-wagir">Logo</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="wrapper">
+            <h1>Tentang Label Baju Jogja</h1>
+            <p>Mengenal lebih dekat partner branding fashion terpercaya Anda.</p>
+        </div>
+    </section>
+
+    <section class="profil-section">
+        <div class="wrapper profil-layout">
+            
+            <div class="profil-main">
+                
+                <div class="content-card">
+                    <h2><i class="fa-solid fa-book-open-reader"></i> Sejarah Singkat</h2>
+                    <p>
+                        <strong>LABEL BAJU JOGJA</strong> sudah melayani pembuatan label baju sejak Desember 2016. Pada awalnya kami menjual label secara offline di kalangan komunitas sablon dan pengusaha konveksi di Yogyakarta dan sekitarnya. 
+                    </p>
+                    <p>
+                        Seiring berjalannya waktu, pemasaran online kami mulai berkembang dengan memanfaatkan sosial media Instagram di @devote.labels dan meluas melayani ribuan brand dari seluruh penjuru Indonesia.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <h2><i class="fa-solid fa-tags"></i> Mengapa Label Baju Penting?</h2>
+                    <p>
+                        Meskipun ukurannya kecil, keberadaan label baju bisa menjadi sangat krusial. Terutama saat ini banyak pengusaha clothing yang memilih untuk kerjasama/makloon dengan pengusaha konveksi. Baju diproduksi dengan kualitas bagus tanpa label (white label), kemudian baru diberi label sesuai brand dari clothing line yang memesan.
+                    </p>
+                    <p>
+                        Label baju bukan hanya identitas, tetapi juga media untuk menyampaikan informasi penting produk Anda (seperti bahan, cara perawatan, dan ukuran). Ini adalah salah satu kunci utama nilai tambah pada brand Anda di mata konsumen.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <h2><i class="fa-regular fa-gem"></i> Nilai-Nilai Perusahaan</h2>
+                    <div class="value-grid">
+                        <div class="value-item">
+                            <i class="fa-solid fa-handshake-angle"></i>
+                            <h3>Kepercayaan</h3>
+                            <p>Kepercayaan adalah modal utama kesuksesan. Kami sangat menghargai kepercayaan Anda dengan selalu memberi pelayanan terbaik.</p>
+                        </div>
+                        <div class="value-item">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <h3>Integritas</h3>
+                            <p>Kami menjaga komitmen secara konsisten untuk selalu memberikan kualitas produk dan layanan yang bisa diandalkan.</p>
+                        </div>
+                        <div class="value-item">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                            <h3>Kejujuran</h3>
+                            <p>Kejujuran adalah kunci keberkahan. Kami memprioritaskan transparansi dengan pelanggan maupun dalam internal tim.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="profil-sidebar">
+                <div class="info-card">
+                    <h3>Informasi Kontak</h3>
+                    
+                    <div class="info-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <p><strong>Alamat Workshop:</strong><br>
+                        Jalan Perkutut RT/RW 001/33 Wedomartani, Ngemplak, Sleman, DIY 55584.</p>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <p><strong>Telepon / WhatsApp:</strong><br>
+                        0878-3886-4997</p>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fa-regular fa-clock"></i>
+                        <p><strong>Jam Operasional:</strong><br>
+                        Senin - Sabtu<br>08.00 - 16.00 WIB</p>
+                    </div>
+
+                    <a href="https://wa.me/6287838864997?text=Halo%20Label%20Baju%20Jogja,%20saya%20ingin%20berdiskusi%20tentang%20kebutuhan%20brand%20saya." target="_blank" class="btn-white">
+                        <i class="fa-brands fa-whatsapp"></i> Chat Admin Sekarang
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        Copyright 2026 label baju jogja
+    </footer>
+
+    <script src="../js/jquery.js"></script>
+    <script src="../js/plugins.js"></script>
+    <script src="https://labelbajujogja.com/js/custom.js"></script>
+    <script src="../js/functions.js"></script>
+
+</body>
+</html>

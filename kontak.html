@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
+    <meta name="description" content="Kontak Label Baju Jogja">
+    <title>Kontak Kami - Label Baju Jogja</title>
+    
+    <link href="../css/plugins.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* ====================================================
+           1. PENGATURAN DASAR
+           ==================================================== */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #FFFFFF;
+            color: #333333;
+            overflow-x: hidden;
+            padding-top: 80px; /* Jarak agar konten tidak tertutup header fixed */
+        }
+
+        .wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* ====================================================
+           2. HEADER NAVBAR & LOGO KIRI
+           ==================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(106, 176, 227, 0.15);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .header-logo img {
+            height: 45px;
+            width: auto;
+            display: block;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            margin: 0; padding: 0;
+        }
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #6AB0E3; 
+        }
+
+        /* ====================================================
+           3. HALAMAN KONTAK KHUSUS
+           ==================================================== */
+        .page-header {
+            text-align: center;
+            padding: 60px 0 40px 0;
+        }
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: #6AB0E3;
+            margin-bottom: 10px;
+        }
+        .page-header p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .kontak-section {
+            background-color: #F8FBFE; 
+            padding: 60px 0 100px 0;
+        }
+
+        .kontak-layout { 
+            display: flex; 
+            align-items: flex-start; 
+            justify-content: space-between; 
+            width: 100%; 
+            gap: 50px;
+        }
+
+        /* Bagian Kiri (Info Detail) */
+        .kontak-left { flex: 1; }
+        
+        .info-card {
+            background: #FFF;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: 0.3s;
+        }
+        .info-card:hover { transform: translateX(5px); box-shadow: 0 8px 25px rgba(106, 176, 227, 0.1); }
+        .info-card i {
+            font-size: 2rem;
+            color: #6AB0E3;
+            background: #E8F2FA;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .info-card-text h4 { font-size: 1.2rem; font-weight: bold; color: #333; margin-bottom: 5px; }
+        .info-card-text p { font-size: 1rem; color: #666; line-height: 1.5; margin: 0;}
+
+        /* Deretan Sosmed termasuk Shopee */
+        .socials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #FFF;
+            border: 2px solid #6AB0E3;
+            color: #6AB0E3;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 1.1rem;
+        }
+        /* Efek Hover warna brand masing-masing */
+        .social-btn.wa:hover { background: #25D366; color: #FFF; border-color: #25D366; }
+        .social-btn.ig:hover { background: #E1306C; color: #FFF; border-color: #E1306C; }
+        .social-btn.fb:hover { background: #1877F2; color: #FFF; border-color: #1877F2; }
+        .social-btn.shopee:hover { background: #EE4D2D; color: #FFF; border-color: #EE4D2D; }
+
+
+        /* Bagian Kanan (Barcode / Maps) */
+        .kontak-right { 
+            flex: 1; 
+            display: flex; 
+            justify-content: center; 
+        }
+        .checkerboard {
+            width: 100%;
+            max-width: 450px;
+            height: 450px;
+            border-radius: 20px; 
+            background-color: #fff;
+            background-image: 
+                linear-gradient(45deg, #E8F2FA 25%, transparent 25%, transparent 75%, #E8F2FA 75%, #E8F2FA),
+                linear-gradient(45deg, #E8F2FA 25%, transparent 25%, transparent 75%, #E8F2FA 75%, #E8F2FA);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            border: 2px solid #6AB0E3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 25px rgba(106, 176, 227, 0.15);
+            text-align: center;
+        }
+        .checkerboard h3 { color: #6AB0E3; font-weight: bold; margin-top: 15px; font-size: 1.5rem;}
+        .checkerboard p { color: #666; font-size: 0.9rem;}
+
+        /* ====================================================
+           4. FOOTER SIMPLE
+           ==================================================== */
+        footer {
+            background-color: #6AB0E3;
+            color: #FFF;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+            font-weight: bold;
+            width: 100%;
+        }
+
+        /* ====================================================
+           5. RESPONSIVE KECIL (MOBILE)
+           ==================================================== */
+        @media (max-width: 900px) {
+            .kontak-layout { flex-direction: column-reverse; align-items: center; } /* Barcode di atas saat di HP */
+            .kontak-left, .kontak-right { width: 100%; }
+            .checkerboard { height: 350px; }
+        }
+        @media (max-width: 600px) {
+            .nav-container { flex-direction: column; gap: 15px; justify-content: center;}
+            .nav-links { gap: 15px; flex-wrap: wrap; justify-content: center;}
+            body { padding-top: 120px; } 
+            .page-header { padding: 20px 0; }
+            .socials-grid { grid-template-columns: 1fr; } /* Tombol sosmed berbaris ke bawah di HP */
+            .info-card { flex-direction: column; align-items: center; text-align: center;}
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="header-logo">
+                <a href="home.html">
+                    <img src="logolabelbajujogja.png" alt="Logo Label Baju Jogja">
+                </a>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="produk.html">Produk</a></li>
+                <li><a href="testimoni.html">Testimoni</a></li>
+                <li><a href="profil.html">Profil</a></li>
+                <li><a href="kontak.html" class="active">Kontak</a></li> 
+				<li><a href="https://labelbajujogja.com/label/logo-smk-muhammadiyah-9-wagir">Logo</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="wrapper">
+            <h1>Hubungi Kami</h1>
+            <p>Punya pertanyaan atau ingin mulai membuat label untuk brand Anda? Kami siap membantu.</p>
+        </div>
+    </section>
+
+    <section class="kontak-section">
+        <div class="wrapper kontak-layout">
+            
+            <div class="kontak-left">
+                
+                <div class="info-card">
+                    <i class="fa-solid fa-phone"></i>
+                    <div class="info-card-text">
+                        <h4>Customer Service</h4>
+                        <p><strong>0878-3886-4997</strong> (Bu Latifiyah)<br>Siap melayani pertanyaan dan konsultasi harga.</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <i class="fa-regular fa-clock"></i>
+                    <div class="info-card-text">
+                        <h4>Waktu Pelayanan</h4>
+                        <p>Senin - Sabtu<br>Pukul 08.00 - 16.00 WIB</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div class="info-card-text">
+                        <h4>Alamat Workshop</h4>
+                        <p>Jalan Perkutut RT/RW 001/33 Wedomartani, Ngemplak, Sleman, Daerah Istimewa Yogyakarta 55584.</p>
+                    </div>
+                </div>
+
+                <div class="socials-grid">
+                    <a href="https://wa.me/6287838864997?text=Halo%20Admin%20Label%20Baju%20Jogja,%20saya%20ingin%20bertanya." target="_blank" class="social-btn wa">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a href="https://instagram.com" target="_blank" class="social-btn ig">
+                        <i class="fa-brands fa-instagram"></i> Instagram
+                    </a>
+                    <a href="https://facebook.com" target="_blank" class="social-btn fb">
+                        <i class="fa-brands fa-facebook-f"></i> Facebook
+                    </a>
+                    <a href="https://shopee.co.id" target="_blank" class="social-btn shopee">
+                        <i class="fa-solid fa-bag-shopping"></i> Shopee
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="kontak-right">
+                <div class="checkerboard">
+                    <i class="fa-solid fa-qrcode" style="font-size: 8rem; color: #6AB0E3;"></i>
+                    <h3>Scan Barcode Lokasi</h3>
+                    <p>Atau temukan kami di Google Maps</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        Copyright 2026 label baju jogja
+    </footer>
+
+    <script src="../js/jquery.js"></script>
+    <script src="../js/plugins.js"></script>
+    <script src="https://labelbajujogja.com/js/custom.js"></script>
+    <script src="../js/functions.js"></script>
+
+</body>
+</html>

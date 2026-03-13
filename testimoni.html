@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
+    <meta name="description" content="Testimoni Pelanggan Label Baju Jogja">
+    <title>Testimoni - Label Baju Jogja</title>
+    
+    <link href="../css/plugins.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* ====================================================
+           1. PENGATURAN DASAR
+           ==================================================== */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #FFFFFF;
+            color: #333333;
+            overflow-x: hidden;
+            padding-top: 80px; /* Jarak agar konten tidak tertutup header fixed */
+        }
+
+        .wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* ====================================================
+           2. HEADER NAVBAR & LOGO KIRI
+           ==================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(106, 176, 227, 0.15);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .header-logo img {
+            height: 45px;
+            width: auto;
+            display: block;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            margin: 0; padding: 0;
+        }
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #6AB0E3; 
+        }
+
+        /* ====================================================
+           3. HALAMAN TESTIMONI KHUSUS
+           ==================================================== */
+        .page-header {
+            text-align: center;
+            padding: 60px 0 40px 0;
+        }
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: #6AB0E3;
+            margin-bottom: 10px;
+        }
+        .page-header p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* Teks Keunggulan di Bawah Judul */
+        .badges-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .badge-item {
+            background: #E8F2FA;
+            color: #6AB0E3;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Grid Galeri Testimoni */
+        .testi-section {
+            background-color: #F8FBFE; 
+            padding: 60px 0 100px 0;
+        }
+        .testi-grid { 
+            display: grid; 
+            /* Dibuat 3 kolom agak besar agar gambar chat/resi terlihat jelas */
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 40px; 
+            width: 100%; 
+        }
+        
+        /* Kotak Gambar Testimoni */
+        .testi-card {
+            background: #FFF;
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            transition: 0.3s;
+        }
+        .testi-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(106, 176, 227, 0.2);
+        }
+
+        /* Checkerboard / Tempat Foto */
+        .checkerboard {
+            width: 100%; 
+            height: 350px; /* Dibuat memanjang seperti layar HP */
+            border-radius: 15px; 
+            background-color: #fff;
+            background-image: 
+                linear-gradient(45deg, #E8F2FA 25%, transparent 25%, transparent 75%, #E8F2FA 75%, #E8F2FA),
+                linear-gradient(45deg, #E8F2FA 25%, transparent 25%, transparent 75%, #E8F2FA 75%, #E8F2FA);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            border: 2px solid #6AB0E3;
+        }
+
+        /* Tombol CTA bawah */
+        .cta-container {
+            text-align: center;
+            margin-top: 60px;
+        }
+        .btn-wa {
+            display: inline-block;
+            background: #6AB0E3; 
+            color: #FFF;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(106, 176, 227, 0.3);
+        }
+        .btn-wa:hover { background: #559bc9; transform: translateY(-2px); color: #fff;}
+
+        /* ====================================================
+           4. FOOTER SIMPLE
+           ==================================================== */
+        footer {
+            background-color: #6AB0E3;
+            color: #FFF;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+            font-weight: bold;
+            width: 100%;
+        }
+
+        /* ====================================================
+           5. RESPONSIVE KECIL (MOBILE)
+           ==================================================== */
+        @media (max-width: 900px) {
+            .testi-grid { grid-template-columns: repeat(2, 1fr); gap: 20px;}
+        }
+        @media (max-width: 600px) {
+            .testi-grid { grid-template-columns: 1fr; } /* 1 kolom memanjang di HP */
+            .nav-container { flex-direction: column; gap: 15px; justify-content: center;}
+            .nav-links { gap: 15px; flex-wrap: wrap; justify-content: center;}
+            body { padding-top: 120px; } 
+            .page-header { padding: 20px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="header-logo">
+                <a href="home.html">
+                    <img src="logolabelbajujogja.png" alt="Logo Label Baju Jogja">
+                </a>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="produk.html">Produk</a></li>
+                <li><a href="testimoni.html"class="active">Testimoni</a></li>
+                <li><a href="profil.html">Profil</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+                <li><a href="https://labelbajujogja.com/label/logo-smk-muhammadiyah-9-wagir">Logo</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="wrapper">
+            <h1>Testimoni Pelanggan</h1>
+            <p>Ratusan brand lokal telah mempercayakan pembuatan labelnya kepada kami.</p>
+            
+            <div class="badges-container">
+                <div class="badge-item"><i class="fa fa-check-circle"></i> Desain Gratis</div>
+                <div class="badge-item"><i class="fa fa-fighter-jet"></i> Antrian Cepat</div>
+                <div class="badge-item"><i class="fa fa-star"></i> Bahan Terbaik</div>
+                <div class="badge-item"><i class="fa fa-search"></i> Quality Control</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testi-section">
+        <div class="wrapper">
+            
+            <div class="testi-grid">
+                <div class="testi-card">
+                    <div class="checkerboard"></div>
+                </div>
+                <div class="testi-card">
+                    <div class="checkerboard"></div>
+                </div>
+                <div class="testi-card">
+                    <div class="checkerboard"></div>
+                </div>
+                <div class="testi-card">
+                    <div class="checkerboard"></div>
+                </div>
+                <div class="testi-card">
+                    <div class="checkerboard"></div>
+                </div>
+                <div class="testi-card">
+                    <div class="checkerboard"></div>
+                </div>
+                <div class="testi-card">
+                    <div class="checkerboard"></div>
+                </div>
+                <div class="testi-card">
+                    <div class="checkerboard"></div>
+                </div>
+                <div class="testi-card">
+                    <div class="checkerboard"></div>
+                </div>
+            </div>
+
+            <div class="cta-container">
+                <a href="https://wa.me/6287838864997?text=Halo%20Label%20Baju%20Jogja,%20saya%20tertarik%20untuk%20memesan%20label%20setelah%20melihat%20testimoni%20Anda." target="_blank" class="btn-wa">
+                    <i class="fab fa-whatsapp"></i> Bergabung Menjadi Klien Kami
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        Copyright 2026 label baju jogja
+    </footer>
+
+    <script src="../js/jquery.js"></script>
+    <script src="../js/plugins.js"></script>
+    <script src="https://labelbajujogja.com/js/custom.js"></script>
+    <script src="../js/functions.js"></script>
+
+</body>
+</html>
